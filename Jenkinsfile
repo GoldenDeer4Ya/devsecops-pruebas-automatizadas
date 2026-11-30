@@ -25,7 +25,7 @@ pipeline {
                     sh """${tool 'SonarScanner'}/bin/sonar-scanner \
                         -Dsonar.projectKey=devsecops-pruebas-automatizadas \
                         -Dsonar.sources=. \
-                        -Dsonar.exclusions=venv/**,**/__pycache__/** \
+                        -Dsonar.exclusions=venv/**,**/__pycache__/**,*-report.* \
                         -Dsonar.python.version=3.12"""
                 }
             }
