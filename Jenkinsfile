@@ -40,8 +40,9 @@ pipeline {
         stage('Security Test') {
             steps {
                 // Análisis de dependencias con OWASP Dependency-Check
+                // La base del NVD se actualiza desde los archivos anuales: la API sin clave es lenta y falla con error 524
                 dependencyCheck odcInstallation: 'DependencyCheck',
-                    additionalArguments: '--scan requirements.txt --out . --enableExperimental --disableOssIndex --disableAssembly --format HTML --format XML --data /var/jenkins_home/odc-data'
+                    additionalArguments: '--scan requirements.txt --out . --enableExperimental --disableOssIndex --disableAssembly --format HTML --format XML --data /var/jenkins_home/odc-data --nvdDatafeed https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz'
                 dependencyCheckPublisher pattern: 'dependency-check-report.xml'
 
                 // Análisis dinámico con OWASP ZAP (imagen oficial de Docker) contra la app desplegada
